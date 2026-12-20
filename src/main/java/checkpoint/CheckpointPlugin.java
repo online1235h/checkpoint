@@ -13,7 +13,9 @@ import cn.nukkit.event.player.PlayerRespawnEvent;
 import cn.nukkit.level.Level;
 import cn.nukkit.level.Location;
 import cn.nukkit.level.Sound;
+import cn.nukkit.network.protocol.types.SpawnPointType;
 import cn.nukkit.plugin.PluginBase;
+import it.unimi.dsi.fastutil.Pair;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -162,7 +164,7 @@ public class CheckpointPlugin extends PluginBase implements Listener {
         Location cp = checkpoints.get(event.getPlayer().getUniqueId());
         // فقط وقتی چک‌پوینت داره و جهانش همون جهان پارکوره
         if (cp != null && cp.getLevel() != null && cp.getLevel().getName().equals(parkourWorld)) {
-            event.setRespawnPosition(cp);
+            event.setRespawnPosition(Pair.of(cp, SpawnPointType.PLAYER));
         }
     }
 
