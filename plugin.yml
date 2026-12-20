@@ -1,0 +1,10 @@
+name: Checkpoint
+main: checkpoint.CheckpointPlugin
+version: 1.1.0
+api: ["1.0.0"]
+author: you
+description: Pressure plate checkpoints for one parkour world. Respawn at last checkpoint after death.
+commands:
+  checkpoint:
+    description: Manage checkpoint plates
+    usage: /checkpoint <add|remove|list|clear>
